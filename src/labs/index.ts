@@ -3,7 +3,9 @@ import { CrcLab } from './CrcLab'
 import { DelayLab } from './DelayLab'
 import { EncodingLab } from './EncodingLab'
 import { ModulationLab } from './ModulationLab'
+import { RouteLab } from './RouteLab'
 import { StuffingLab } from './StuffingLab'
+import { SubnetLab } from './SubnetLab'
 import { SwitchLab } from './SwitchLab'
 
 export const labs: { id: string; name: string; about: string; component: ComponentType }[] = [
@@ -13,4 +15,6 @@ export const labs: { id: string; name: string; about: string; component: Compone
   { id: 'stuffing', name: '비트 스터핑', about: '데이터 속에 플래그와 같은 모양이 있을 때 어떤 비트가 끼어드는지 보세요.', component: StuffingLab },
   { id: 'crc', name: 'CRC', about: '나눗셈으로 CRC를 만들고, 비트를 일부러 망가뜨려 오류가 잡히는지 확인하세요.', component: CrcLab },
   { id: 'switch', name: '스위치', about: '프레임을 보내면서 MAC 주소 테이블이 채워지는 과정을 따라가 보세요.', component: SwitchLab },
+  { id: 'subnet', name: '서브넷', about: 'IP 주소와 접두사 길이를 바꾸면서 네트워크 부분과 호스트 부분이 어떻게 나뉘는지 보세요.', component: SubnetLab },
+  { id: 'route', name: '라우팅 테이블', about: '수신지 주소를 바꾸면 라우터가 어느 경로를 고르는지 확인하세요.', component: RouteLab },
 ]

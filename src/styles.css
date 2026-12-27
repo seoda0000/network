@@ -72,7 +72,8 @@ small { margin-left: 10px; font-size: 15px; font-weight: 600; letter-spacing: 0;
 .part { display: grid; grid-template-columns: 250px 1fr; gap: 32px; padding: 30px 0; border-top: 5px solid var(--c); }
 .part[data-part='1'] { --c: var(--brown); }
 .part[data-part='2'] { --c: var(--orange); }
-.part[data-part='3'] { --c: var(--blue); }
+.part[data-part='3'] { --c: var(--green); }
+.part[data-part='4'] { --c: var(--blue); }
 .part header p { color: var(--mut); margin-top: 6px; }
 .part ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
 .part li a { display: block; height: 100%; padding: 12px 14px; margin: 0 -14px; border-radius: 8px; color: var(--ink); text-decoration: none; }
@@ -149,6 +150,12 @@ button.bit { cursor: pointer; min-width: 38px; height: 42px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 16px; }
 th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1.5px solid var(--slab); vertical-align: top; }
+tr.picked { background: color-mix(in oklab, var(--green) 22%, var(--panel)); font-weight: 700; }
+td:first-child, th:first-child { padding-left: 8px; }
+.ipbits { white-space: nowrap; }
+.ipbits .net { color: var(--orange-text); font-weight: 700; }
+.ipbits .host { color: var(--blue-text); }
+.ipbits .gap { margin-right: 8px; }
 pre { margin: 0; font: 500 16px/1.5 'IBM Plex Mono', monospace; }
 .log { display: grid; gap: 4px; font-size: 16px; }
 .log li:not(:first-child) { color: var(--mut); }
