@@ -47,7 +47,7 @@ export function App() {
               <h2>{part}</h2>
               {lessons.filter((l) => l.part === part).map((l) => (
                 <a key={l.id} href={`#/${l.id}/1`} aria-current={l === lesson ? 'page' : undefined} onClick={() => toc.current?.close()}>
-                  {l.title}<Leds lesson={l} visited={visited} />
+                  {l.title}{l.book && <small>교재 {l.book}</small>}<Leds lesson={l} visited={visited} />
                 </a>
               ))}
             </section>

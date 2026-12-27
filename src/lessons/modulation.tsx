@@ -12,7 +12,7 @@ const Show = ({ t, mod, hint }: { t: number; mod: Mod; hint: string }) => <g>
 </g>
 
 export const modulation: Lesson = {
-  id: 'modulation', part: '물리 계층', title: '변조',
+  id: 'modulation', part: '심화', title: '변조',
   summary: '전파에는 네모난 전압을 그대로 실을 수 없어요. 물결의 모양을 바꿔 비트를 실어요.',
   steps: [
     {

@@ -10,7 +10,7 @@ const Row = ({ cells, y, upto = 99, w = 58 }: { cells: Cell[]; y: number; upto?:
 }
 
 export const framing: Lesson = {
-  id: 'framing', part: '데이터링크 계층', title: '프레이밍',
+  id: 'framing', part: '심화', title: '프레이밍',
   summary: '끝없이 흐르는 비트에서 한 덩어리의 시작과 끝을 찾는 방법을 배워요.',
   steps: [
     {

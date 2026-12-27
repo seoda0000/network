@@ -10,7 +10,7 @@ const noise = (u: number) => Math.sin(u * 211) * 0.45 + Math.sin(u * 97 + 1) * 0
 const level = (bits: string, u: number) => (bits[Math.min(bits.length - 1, Math.floor(u * bits.length))] === '1' ? 1 : -1)
 
 export const signal: Lesson = {
-  id: 'signal', part: '물리 계층', title: '비트를 신호로',
+  id: 'signal', part: '심화', title: '비트를 신호로',
   summary: '0과 1이 선 위에서 어떤 모습인지, 먼 길을 가면 왜 망가지는지 살펴봐요.',
   steps: [
     {
@@ -84,7 +84,7 @@ export const signal: Lesson = {
       nav: '리피터', title: '너무 약해지기 전에 새로 그려요',
       body: <><p><b>리피터</b>는 약해진 신호를 읽어서 깨끗한 새 신호로 다시 만들어 보내요. 디지털 신호는 0인지 1인지만 알면 되니까 완전히 새것처럼 되돌릴 수 있어요.</p><p>아날로그 신호를 키우는 증폭기는 잡음까지 함께 키운다는 점이 달라요.</p></>,
       note: '포트가 여러 개인 리피터를 허브라고 불러요. 허브는 뜻을 모른 채 신호만 되살려 모든 포트로 내보내요.',
-      terms: [['리피터', '약해진 신호를 읽어 새 신호로 되살리는 물리 계층 장비'], ['허브', '포트가 여러 개인 리피터. 받은 신호를 나머지 모든 포트로 내보낸다.']],
+      terms: [['리피터', '약해진 신호를 읽어 새 신호로 되살리는 물리 계층 장비']],
       dur: 7,
       scene: (t) => {
         const near = (u: number) => level('1011', u) * Math.exp(-1.6 * u) + noise(u) * 0.22 * u

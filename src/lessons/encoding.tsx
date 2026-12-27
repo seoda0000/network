@@ -22,7 +22,7 @@ const Play = ({ t, bits, scheme, hint, mid }: { t: number; bits: string; scheme:
 }
 
 export const encoding: Lesson = {
-  id: 'encoding', part: '물리 계층', title: '선로 부호화',
+  id: 'encoding', part: '심화', title: '선로 부호화',
   summary: '비트를 전압으로 바꾸는 규칙은 여러 가지예요. 규칙마다 무엇이 나은지 견줘 봐요.',
   steps: [
     {

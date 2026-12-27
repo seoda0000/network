@@ -1,17 +1,31 @@
-import { lin, seg } from '../draw/anim'
-import { Block, Line, T, type Tone } from '../draw/flat'
-import { Box, Cable, Device, Floor, Packet, Pc } from '../draw/iso'
+import { along, lin } from '../draw/anim'
+import { Block, Line, T } from '../draw/flat'
+import { Cable, Device, Floor, Packet, Pc } from '../draw/iso'
 import { Star } from '../draw/star'
 import type { Lesson } from './types'
 
-const LAYERS: [string, string][] = [
-  ['응용 계층', '앱이 주고받는 내용'], ['전송 계층', '프로그램끼리 연결'], ['네트워크 계층', '먼 곳까지 길 찾기'],
-  ['데이터링크 계층', '옆 장치까지 전달'], ['물리 계층', '비트를 신호로'],
-]
+const NODES = [[110, 210], [250, 90], [250, 330], [400, 90], [400, 330], [535, 210]]
+const EDGES = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 5], [1, 4], [2, 3]]
+/** 여러 장비가 얽힌 망. circuit이면 한 길을 통째로 쓰고, 아니면 패킷마다 길이 다르다. */
+function Mesh({ t, circuit }: { t: number; circuit?: boolean }) {
+  const top = [0, 1, 3, 5].map((i) => NODES[i]), low = [0, 2, 4, 5].map((i) => NODES[i]), mid = [0, 1, 4, 5].map((i) => NODES[i])
+  const routes = circuit ? [top, top, top] : [mid, top, low]
+  const starts = [0.2, 0.3, 0.4], ends = circuit ? [0.6, 0.7, 0.8] : [0.9, 0.65, 0.78]
+  const ready = circuit && t > 0.15
+  const got = [1, 2, 3].filter((_, i) => t >= ends[i]).sort((a, b) => ends[a - 1] - ends[b - 1])
+  return <g>
+    {EDGES.map(([a, b]) => <Line key={`${a}${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} width={3} />)}
+    {ready && <polyline points={top.map((p) => p.join(',')).join(' ')} fill="none" stroke="var(--orange)" strokeWidth={9} opacity={0.6} />}
+    {NODES.map(([x, y], i) => <Block key={i} x={x - 40} y={y - 24} w={80} h={48} tone={i === 0 || i === 5 ? 'blue' : 'gray'}>{i === 0 ? '보냄' : i === 5 ? '받음' : '장비'}</Block>)}
+    {routes.map((r, i) => { const [x, y] = along(r, lin(t, starts[i], ends[i])); return t > starts[i] && t < ends[i] && <Block key={i} x={x - 17} y={y - 17} w={34} h={34} tone="orange">{i + 1}</Block> })}
+    <T x={320} y={30} bold>{circuit ? (ready ? '이 길은 끝날 때까지 둘만 써요' : '먼저 길을 정해요') : '패킷마다 다른 길로 갈 수 있어요'}</T>
+    <T x={320} y={404} tone="gray">{`도착한 순서: ${got.join(', ') || '아직 없음'}`}</T>
+  </g>
+}
 
 export const network: Lesson = {
-  id: 'network', part: '기초', title: '네트워크란 무엇인가?',
-  summary: '컴퓨터를 잇는 방법에서 시작해, 일을 층으로 나누는 이유까지 알아봐요.',
+  id: 'network', part: '1장 컴퓨터 네트워크 시작하기', book: '01-2', title: '네트워크 거시적으로 보기',
+  summary: '네트워크가 무엇으로 이루어지고, 메시지가 어떤 방식으로 오가는지 멀리서 바라봐요.',
   steps: [
     {
       nav: '두 컴퓨터', title: '컴퓨터 두 대를 이으면 네트워크예요',
@@ -40,11 +54,12 @@ export const network: Lesson = {
       },
     },
     {
-      nav: '스위치', title: '가운데에 스위치를 두면 간단해져요',
-      body: <><p>모든 컴퓨터를 가운데 장비 하나에 꽂으면, 컴퓨터마다 선이 하나씩만 있으면 돼요.</p><p>이 역할을 하는 대표 장비가 <b>스위치</b>예요. 스위치는 받은 데이터를 보고 알맞은 컴퓨터 쪽으로 넘겨줘요. 어떻게 알맞은 곳을 아는지는 마지막 단원에서 배워요.</p></>,
-      terms: [['스위치', '여러 장치를 꽂아 두고, 데이터를 받는 장치 쪽으로만 넘겨주는 장비'], ['스타 연결', '가운데 장비 하나에 모두를 잇는 방식']],
-      dur: 5,
-      scene: (t) => <Star t={t} shot={{ src: 'A', dst: 'D', out: ['D'] }} />,
+      nav: '기본 구조', title: '네트워크를 이루는 네 가지',
+      body: <><p>모두를 직접 잇는 대신 가운데에 장비를 두면 선이 확 줄어요. 이렇게 만든 네트워크는 네 가지로 이루어져요.</p><ul><li><b>호스트</b>: 데이터를 처음 보내거나 마지막에 받는 장치</li><li><b>네트워크 장비</b>: 중간에서 데이터를 넘겨주는 장치</li><li><b>통신 매체</b>: 장치들을 잇는 케이블이나 전파</li><li><b>메시지</b>: 주고받는 데이터</li></ul></>,
+      note: '호스트 가운데 요청하는 쪽을 클라이언트, 응답하는 쪽을 서버라고 해요. 정해진 기계가 아니라 맡은 역할의 이름이에요.',
+      terms: [['호스트', '네트워크 끝에서 데이터를 보내거나 받는 장치. 컴퓨터, 스마트폰, 서버 등'], ['네트워크 장비', '호스트 사이에서 데이터를 넘겨주는 장치. 허브, 스위치, 라우터 등'], ['통신 매체', '장치들을 잇는 유선이나 무선의 길'], ['메시지', '네트워크로 주고받는 데이터'], ['클라이언트와 서버', '서비스를 요청하는 호스트와 응답하는 호스트']],
+      dur: 6,
+      scene: (t) => <g><Star t={lin(t, 0, 0.9)} name="장비" shot={{ src: 'A', dst: 'D', out: ['D'] }} />{([['호스트', 'blue'], ['네트워크 장비', 'gray'], ['통신 매체', 'gray'], ['메시지', 'orange']] as const).map(([n, c], i) => <Block key={n} x={508} y={60 + i * 58} w={122} h={42} tone={c}>{n}</Block>)}</g>,
     },
     {
       nav: 'LAN과 WAN', title: '가까운 네트워크와 먼 네트워크',
@@ -63,60 +78,29 @@ export const network: Lesson = {
       },
     },
     {
-      nav: '계층', title: '복잡한 일은 층으로 나눠요',
-      body: <><p>사진 한 장을 보내려면 할 일이 많아요. 내용을 만들고, 길을 찾고, 전기 신호로 바꿔야 하죠.</p><p>그래서 일을 <b>계층</b>으로 나눴어요. 각 층은 자기 일만 하고 나머지는 아래층에 맡겨요. 덕분에 랜선을 와이파이로 바꿔도 앱은 그대로 쓸 수 있어요.</p></>,
-      note: '교과서에는 7층짜리 OSI 모델도 나와요. 7층에서는 응용 계층이 응용, 표현, 세션으로 나뉘고, 물리와 데이터링크 계층은 똑같이 1층과 2층이에요.',
-      terms: [['계층', '네트워크가 하는 일을 역할별로 나눈 층'], ['프로토콜', '같은 층끼리 데이터를 주고받기 위해 정한 약속']],
-      scene: () => <g transform="translate(-105,98)">
-        {[...LAYERS].reverse().map(([name], i) => <Box key={name} x={-3.4} y={-3.4} z={i * 1.95} w={6.8} d={6.8} h={1.35} label={name} size={17} fill={i === 0 ? 'var(--orange)' : i === 1 ? 'var(--blue)' : 'var(--slab)'} />)}
-        {LAYERS.map(([name, what], i) => <T key={name} x={485} y={12 + i * 46.8} anchor="start" size={17} bold={i > 2}>{what}</T>)}
-      </g>,
+      nav: '회선 교환', title: '길을 통째로 빌리는 회선 교환',
+      body: <><p>메시지를 보내는 방법은 크게 두 가지예요. <b>회선 교환</b>은 보내기 전에 두 호스트 사이의 길을 먼저 정하고, 끝날 때까지 둘만 써요. 옛 전화망이 이 방식이에요.</p><p>속도가 일정하지만, 아무 말도 하지 않는 동안에도 남이 그 길을 쓸 수 없어요.</p></>,
+      terms: [['회선 교환', '보내기 전에 전용 길을 확보하고 주고받는 방식']],
+      dur: 8, scene: (t) => <Mesh t={t} circuit />,
     },
     {
-      nav: '캡슐화', title: '아래층으로 갈수록 포장이 늘어요',
-      body: <><p>각 층은 위에서 받은 데이터 앞에 자기 메모를 붙여요. 이 메모가 <b>헤더</b>예요. 데이터링크 계층은 뒤에도 오류 검사용 <b>트레일러</b>를 붙여요.</p><p>이렇게 차곡차곡 포장하는 것을 <b>캡슐화</b>라고 해요. 받는 쪽은 거꾸로 하나씩 벗겨요.</p></>,
-      terms: [['캡슐화', '위층의 데이터에 헤더를 붙여 감싸는 일'], ['헤더', '데이터 앞에 붙는 제어 정보. 주소 같은 것이 들어간다.'], ['프레임', '데이터링크 계층이 다루는 데이터 묶음'], ['패킷', '네트워크 계층이 다루는 데이터 묶음']],
-      dur: 9,
-      scene: (t) => {
-        const row = Math.min(4, Math.floor(t * 5.2))
-        const parts: [string, number, Tone][][] = [
-          [['데이터', 170, 'blue']],
-          [['TCP', 62, 'orange'], ['데이터', 170, 'blue']],
-          [['IP', 62, 'green'], ['TCP', 62, 'orange'], ['데이터', 170, 'blue']],
-          [['이더넷', 66, 'brown'], ['IP', 62, 'green'], ['TCP', 62, 'orange'], ['데이터', 170, 'blue'], ['FCS', 50, 'brown']],
-        ]
-        const unit = ['메시지', '세그먼트', '패킷', '프레임', '비트']
-        const from = [390, 328, 266, 200]
-        return <g>{LAYERS.map(([name], i) => {
-          const y = 30 + i * 80
-          let x = from[i]
-          return <g key={name} opacity={i <= row ? 1 : 0.25}>
-            <T x={14} y={y + 14} anchor="start" bold>{name}</T><T x={14} y={y + 35} anchor="start" size={14} tone="gray">{unit[i]}</T>
-            {i <= row && (i < 4 ? parts[i].map(([s, w, tone]) => { const el = <Block key={s} x={x} y={y} w={w} h={46} tone={tone}>{s}</Block>; x += w; return el })
-              : <T x={405} y={y + 24} mono size={20}>0110100101110010011010110</T>)}
-            {i < 4 && <Line x1={475} y1={y + 52} x2={475} y2={y + 74} arrow />}
-          </g>
-        })}</g>
-      },
+      nav: '패킷 교환', title: '잘게 나눠 보내는 패킷 교환',
+      body: <><p><b>패킷 교환</b>은 메시지를 작은 <b>패킷</b>으로 나눠 보내요. 길을 미리 차지하지 않으니 여러 사람이 함께 쓸 수 있어요. 지금의 인터넷이 이 방식이에요.</p><p>패킷마다 다른 길로 갈 수 있어서 순서가 뒤바뀌어 도착하기도 해요. 받는 쪽이 번호를 보고 다시 맞춰요.</p></>,
+      note: '패킷에는 보낼 데이터인 페이로드 말고도 주소 같은 정보가 헤더로 붙어요.',
+      terms: [['패킷 교환', '메시지를 패킷으로 나눠 보내는 방식'], ['페이로드', '패킷 안에 든 실제 데이터']],
+      dur: 8, scene: (t) => <Mesh t={t} />,
     },
     {
-      nav: '강좌 지도', title: '우리가 배울 두 층',
-      body: <><p>이 강좌는 맨 아래 두 층을 다뤄요.</p><ul><li><b>물리 계층</b>: 비트를 전기, 빛, 전파로 바꿔 보내요.</li><li><b>데이터링크 계층</b>: 비트를 프레임으로 묶어 바로 옆 장치까지 틀림없이 전해요.</li></ul><p>택배로 치면 물리 계층은 도로이고, 데이터링크 계층은 다음 물류 센터까지 상자를 나르는 트럭이에요.</p></>,
-      dur: 5,
-      scene: (t) => <g>
-        <Block x={60} y={50} w={220} h={64} tone="blue" size={18}>데이터링크 계층</Block><Block x={360} y={50} w={220} h={64} tone="blue" size={18}>데이터링크 계층</Block>
-        <Block x={60} y={210} w={220} h={64} tone="orange" size={18}>물리 계층</Block><Block x={360} y={210} w={220} h={64} tone="orange" size={18}>물리 계층</Block>
-        <Line x1={170} y1={116} x2={170} y2={206} arrow /><Line x1={470} y1={208} x2={470} y2={118} arrow />
-        <Line x1={284} y1={82} x2={356} y2={82} dashed tone="blue" /><T x={320} y={62} tone="blue" bold size={14}>프레임</T>
-        <path d="M170 276V350H470V276" fill="none" stroke="var(--line)" strokeWidth={5} />
-        {t < 0.98 && <circle cx={170 + 300 * seg(t, 0.2, 0.8)} cy={t < 0.2 ? 276 + 74 * lin(t, 0, 0.2) : 350 - 74 * lin(t, 0.8, 1)} r={11} fill="var(--orange)" stroke="var(--line)" />}
-        <T x={320} y={384} tone="orange" bold>전기, 빛, 전파</T>
-      </g>,
+      nav: '전송 방식', title: '한 명에게, 또는 모두에게',
+      body: <><p>한 장치에게 보내면 <b>유니캐스트</b>, 같은 네트워크의 모두에게 보내면 <b>브로드캐스트</b>예요.</p><p>누구에게 보내는지는 메시지에 붙은 <b>주소</b>로 정해요. 네트워크에서는 IP 주소와 MAC 주소를 써요.</p></>,
+      note: 'IP 주소로 MAC 주소를 알아내는 ARP가 브로드캐스트를 쓰는 대표적인 예예요. 정해진 무리에게만 보내는 멀티캐스트도 있어요.',
+      terms: [['유니캐스트', '한 장치에게만 보내는 전송'], ['브로드캐스트', '같은 네트워크의 모두에게 보내는 전송'], ['ARP', 'IP 주소에 해당하는 MAC 주소를 알아내는 프로토콜']],
+      dur: 9, scene: (t) => t < 0.5 ? <Star t={lin(t, 0, 0.42)} shot={{ src: 'A', dst: 'D', out: ['D'] }} note="유니캐스트: D에게만" /> : <Star t={lin(t, 0.5, 0.92)} shot={{ src: 'A', dst: '*', out: ['B', 'C', 'D'] }} note="브로드캐스트: 모두에게" />,
     },
   ],
   quiz: [
-    { q: '컴퓨터 6대를 모두 서로 직접 이으려면 선이 몇 개 필요할까요?', options: ['6개', '12개', '15개', '36개'], answer: 2, why: '6 × 5 ÷ 2 = 15개예요. 스위치를 쓰면 6개로 충분해요.' },
-    { q: '일을 계층으로 나누면 좋은 점은 무엇일까요?', options: ['데이터 크기가 줄어든다', '한 층을 바꿔도 다른 층은 그대로 쓸 수 있다', '선이 필요 없어진다'], answer: 1, why: '랜선을 와이파이로 바꿔도 브라우저를 새로 만들 필요가 없는 이유예요.' },
-    { q: '데이터링크 계층이 다루는 데이터 묶음의 이름은?', options: ['비트', '프레임', '패킷'], answer: 1, why: '비트는 물리 계층, 프레임은 데이터링크 계층, 패킷은 네트워크 계층의 단위예요.' },
+    { q: '컴퓨터 6대를 모두 서로 직접 이으려면 선이 몇 개 필요할까요?', options: ['6개', '12개', '15개', '36개'], answer: 2, why: '6 × 5 ÷ 2 = 15개예요. 가운데에 장비를 두면 6개로 충분해요.' },
+    { q: '회선 교환과 견준 패킷 교환의 좋은 점은?', options: ['패킷이 늘 순서대로 온다', '길을 여럿이 함께 쓸 수 있다', '헤더가 필요 없다'], answer: 1, why: '전용 길을 차지하지 않아 효율이 좋아요. 대신 순서가 바뀔 수 있어요.' },
+    { q: '같은 네트워크의 모두에게 보내는 전송 방식은?', options: ['유니캐스트', '브로드캐스트'], answer: 1, why: '한 호스트에게만 보내는 것은 유니캐스트예요.' },
   ],
 }

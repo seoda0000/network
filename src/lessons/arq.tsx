@@ -2,8 +2,8 @@ import { Block, Ladder, Line, T } from '../draw/flat'
 import type { Lesson } from './types'
 
 export const arq: Lesson = {
-  id: 'arq', part: '데이터링크 계층', title: '흐름 제어와 재전송',
-  summary: '프레임이 사라지거나 너무 빨리 오면 어떻게 할까요? 확인 응답으로 풀어요.',
+  id: 'arq', part: '심화', title: '흐름 제어와 재전송',
+  summary: '프레임이 사라지거나 너무 빨리 오면 어떻게 할까요? 확인 응답으로 풀어요. 교재에서는 4장 TCP에서 다시 만나요.',
   steps: [
     {
       nav: '정지 대기', title: '하나 보내고 답을 기다려요',

@@ -17,7 +17,9 @@ export interface Step {
 export interface Question { q: string; options: string[]; answer: number; why: string }
 export interface Lesson {
   id: string
-  part: '기초' | '물리 계층' | '데이터링크 계층'
+  part: '1장 컴퓨터 네트워크 시작하기' | '2장 물리 계층과 데이터 링크 계층' | '심화'
+  /** 교재 <혼자 공부하는 네트워크>에서 대응하는 절. 심화에는 없다. */
+  book?: string
   title: string
   summary: string
   steps: Step[]

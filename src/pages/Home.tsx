@@ -4,10 +4,10 @@ import { lessons, parts } from '../lessons'
 import { encode, textToBytes, toBits } from '../lib/encoding'
 import { useVisited } from '../lib/store'
 
-const partIntro: Record<string, string> = {
-  기초: '네트워크가 무엇이고 왜 층으로 나누는지 알아봐요.',
-  '물리 계층': '비트를 전기, 빛, 전파로 바꿔 선 너머로 보내요.',
-  '데이터링크 계층': '바로 옆 장치까지 데이터를 틀림없이 전해요.',
+const partIntro: Record<(typeof parts)[number], string> = {
+  '1장 컴퓨터 네트워크 시작하기': '네트워크를 멀리서, 그리고 가까이서 살펴봐요.',
+  '2장 물리 계층과 데이터 링크 계층': '이더넷, 케이블, 허브, 스위치로 LAN 안을 이해해요.',
+  심화: '교재 2장에는 없지만 학교 수업이나 시험에 자주 나오는 내용이에요. 필요할 때 골라 보세요.',
 }
 
 export function Home() {
@@ -50,8 +50,8 @@ export function Home() {
           })}
         </div>
       </section>
-      {parts.map((part) => (
-        <section className="part" key={part} data-part={part}>
+      {parts.map((part, i) => (
+        <section className="part" key={part} data-part={i + 1}>
           <header>
             <h2>{part}</h2>
             <p>{partIntro[part]}</p>
@@ -60,7 +60,7 @@ export function Home() {
             {lessons.filter((l) => l.part === part).map((l) => (
               <li key={l.id}>
                 <a href={`#/${l.id}/1`}>
-                  <strong>{l.title}</strong>
+                  <strong>{l.title}{l.book && <small>교재 {l.book}</small>}</strong>
                   <span>{l.summary}</span>
                   <Leds lesson={l} visited={visited} />
                 </a>

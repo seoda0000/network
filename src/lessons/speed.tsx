@@ -17,13 +17,13 @@ const Road = ({ t, y, tx, pr, name, tone }: { t: number; y: number; tx: number; 
 }
 
 export const speed: Lesson = {
-  id: 'speed', part: '물리 계층', title: '속도와 지연',
+  id: 'speed', part: '심화', title: '속도와 지연',
   summary: '인터넷이 빠르다는 말에는 두 가지 뜻이 있어요. 많이 보내는 것과 일찍 도착하는 것이에요.',
   steps: [
     {
       nav: '전송 속도', title: '1초에 몇 비트를 보내나요?',
       body: <><p><b>전송 속도</b>는 1초에 보내는 비트 수예요. 단위는 <b>bps</b>이고, 100Mbps는 1초에 1억 비트예요.</p><p>파일 크기는 바이트로 말하니 주의하세요. 1바이트는 8비트라서, 100Mbps로는 1초에 최대 12.5MB를 받아요.</p></>,
-      terms: [['bps', '1초에 보내는 비트 수. bits per second'], ['대역폭', '원래는 신호가 쓰는 주파수의 폭(Hz). 링크의 최대 전송 속도를 뜻하기도 한다.'], ['처리량', '실제로 측정한 전송 속도. 보통 최대 속도보다 낮다.']],
+      terms: [['bps', '1초에 보내는 비트 수. bits per second'], ['대역폭(Hz와 bps)', '원래는 신호가 쓰는 주파수의 폭(Hz). 링크의 최대 전송 속도를 뜻하기도 한다.']],
       dur: 5,
       scene: (t) => <g>{([['10Mbps', 1, 90], ['100Mbps', 3, 200], ['1Gbps', 9, 310]] as const).map(([name, n, y]) => <g key={name}>
         <T x={20} y={y} anchor="start" bold size={17}>{name}</T><rect x={120} y={y - 38} width={500} height={76} fill="var(--slab)" />

@@ -40,7 +40,7 @@ export function LessonPage({ lesson, slot }: { lesson: Lesson; slot: string }) {
   return (
     <main className="lesson">
       <header className="lesson-head">
-        <h1>{lesson.title}</h1>
+        <h1>{lesson.title}{lesson.book && <small>교재 {lesson.book}</small>}</h1>
         <p>{lesson.summary}</p>
       </header>
       {step ? (

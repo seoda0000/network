@@ -12,7 +12,7 @@ const withParity = (() => {
 })()
 
 export const errors: Lesson = {
-  id: 'errors', part: '데이터링크 계층', title: '오류 검출',
+  id: 'errors', part: '심화', title: '오류 검출',
   summary: '받은 데이터가 망가졌는지 원본 없이 어떻게 알 수 있을까요?',
   steps: [
     {
