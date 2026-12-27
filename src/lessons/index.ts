@@ -6,6 +6,7 @@ import { nic } from './nic'
 import { hub } from './hub'
 import { switching } from './switching'
 import { ip } from './ip'
+import { address } from './address'
 import { signal } from './signal'
 import { encoding } from './encoding'
 import { modulation } from './modulation'
@@ -23,6 +24,6 @@ export const parts = ['1장 컴퓨터 네트워크 시작하기', '2장 물리 �
 export const lessons: Lesson[] = [
   network, layers,
   ethernet, nic, hub, switching,
-  ip,
+  ip, address,
   signal, encoding, modulation, speed, media, sharing, datalink, framing, errors, arq, access,
 ]
