@@ -46,7 +46,7 @@ export function SwitchLab() {
           </select>
         </label>
         <button className="btn primary" disabled={busy} onClick={send}>프레임 보내기</button>
-        <button className="btn" disabled={busy} onClick={() => { setTable({}); setLog([]); setShot(undefined) }}>주소표 지우기</button>
+        <button className="btn" disabled={busy} onClick={() => { setTable({}); setLog([]); setShot(undefined) }}>주소 테이블 지우기</button>
       </div>
       <div className="scroll">
         <svg viewBox="0 0 640 440" style={{ minWidth: 520 }} role="img" aria-label="스위치와 컴퓨터 네 대">

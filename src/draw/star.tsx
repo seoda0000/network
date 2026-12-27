@@ -30,7 +30,7 @@ export function Star({ table, t = 0, shot, name = '스위치', colors, note, col
       </g>
       {table && (
         <g>
-          <T x={562} y={92} bold size={15}>MAC 주소표</T>
+          <T x={562} y={92} bold size={14}>MAC 주소 테이블</T>
           <Block x={500} y={108} w={62} h={28} size={14}>주소</Block>
           <Block x={562} y={108} w={62} h={28} size={14}>포트</Block>
           {HOSTS.filter((h) => table[h] !== undefined).map((h, i) => (

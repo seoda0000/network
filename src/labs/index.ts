@@ -12,5 +12,5 @@ export const labs: { id: string; name: string; about: string; component: Compone
   { id: 'delay', name: '지연 시간', about: '크기, 속도, 거리를 바꾸면 도착 시간이 어떻게 달라지는지 계산해 보세요.', component: DelayLab },
   { id: 'stuffing', name: '비트 스터핑', about: '데이터 속에 플래그와 같은 모양이 있을 때 어떤 비트가 끼어드는지 보세요.', component: StuffingLab },
   { id: 'crc', name: 'CRC', about: '나눗셈으로 CRC를 만들고, 비트를 일부러 망가뜨려 오류가 잡히는지 확인하세요.', component: CrcLab },
-  { id: 'switch', name: '스위치', about: '프레임을 보내면서 MAC 주소표가 채워지는 과정을 따라가 보세요.', component: SwitchLab },
+  { id: 'switch', name: '스위치', about: '프레임을 보내면서 MAC 주소 테이블이 채워지는 과정을 따라가 보세요.', component: SwitchLab },
 ]
