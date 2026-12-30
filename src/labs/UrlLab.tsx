@@ -31,7 +31,7 @@ export function UrlLab() {
         <div className="scroll">
           <table style={{ minWidth: 460 }}>
             <thead><tr><th>부분</th><th>값</th><th>뜻</th></tr></thead>
-            <tbody>{rows.map(([n, v, about]) => <tr key={n}><td>{n}</td><td className="mono">{v || '없음'}</td><td>{about}</td></tr>)}</tbody>
+            <tbody>{rows.map(([n, v, about]) => <tr key={n}><td>{n}</td><td className="mono long">{v || '없음'}</td><td>{about}</td></tr>)}</tbody>
           </table>
         </div>
       )}

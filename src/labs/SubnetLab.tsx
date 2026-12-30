@@ -32,7 +32,7 @@ export function SubnetLab() {
       {ip === undefined || !s ? <p className="hint">0에서 255 사이의 숫자 네 개를 점으로 이어 적어 주세요. 예: 192.168.0.77</p> : (
         <>
           <div className="scroll">
-            <table style={{ minWidth: 640 }}>
+            <table className="ip-table">
               <tbody>
                 <Row name="IP 주소" value={ip} prefix={prefix} />
                 <Row name="서브넷 마스크" value={s.mask} prefix={prefix} />

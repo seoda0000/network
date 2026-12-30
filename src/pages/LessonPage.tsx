@@ -39,7 +39,7 @@ export function LessonPage({ lesson, slot }: { lesson: Lesson; slot: string }) {
   const Lab = step?.lab
   return (
     <main className="lesson">
-      <header className="lesson-head">
+      <header className={index ? 'lesson-head later' : 'lesson-head'}>
         <h1>{lesson.title}{lesson.book && <small>교재 {lesson.book}</small>}</h1>
         <p>{lesson.summary}</p>
       </header>
