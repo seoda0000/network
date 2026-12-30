@@ -74,6 +74,7 @@ small { margin-left: 10px; font-size: 15px; font-weight: 600; letter-spacing: 0;
 .part[data-part='2'] { --c: var(--orange); }
 .part[data-part='3'] { --c: var(--green); }
 .part[data-part='4'] { --c: var(--blue); }
+.part[data-part='5'] { --c: var(--mut); }
 .part header p { color: var(--mut); margin-top: 6px; }
 .part ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
 .part li a { display: block; height: 100%; padding: 12px 14px; margin: 0 -14px; border-radius: 8px; color: var(--ink); text-decoration: none; }
