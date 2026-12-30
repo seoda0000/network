@@ -14,7 +14,8 @@ export function Stage({ scene, dur, title }: { scene: (t: number) => ReactNode; 
     let last = performance.now()
     const tick = (ms: number) => {
       // 끝에서 잠깐 멈췄다가 다시 시작하도록 1을 조금 넘겨 센다
-      now.current += Math.min(ms - last, 100) / 1000 / dur
+      // 첫 프레임의 시각은 performance.now()보다 조금 이를 수 있어서 음수가 되지 않게 막는다
+      now.current += Math.min(Math.max(ms - last, 0), 100) / 1000 / dur
       last = ms
       if (now.current > 1 + 1.5 / dur) now.current = 0
       setT(Math.min(1, now.current))
