@@ -14,6 +14,7 @@ import { tcpudp } from './tcpudp'
 import { tcperror } from './tcperror'
 import { tcpflow } from './tcpflow'
 import { dns } from './dns'
+import { http } from './http'
 import { signal } from './signal'
 import { encoding } from './encoding'
 import { modulation } from './modulation'
@@ -33,6 +34,6 @@ export const lessons: Lesson[] = [
   ethernet, nic, hub, switching,
   ip, address, assign, routing,
   transport, tcpudp, tcperror, tcpflow,
-  dns,
+  dns, http,
   signal, encoding, modulation, speed, media, sharing, datalink, framing, errors, arq, access,
 ]
