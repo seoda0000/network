@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Figure } from '../Figure'
 import { Block, Line, T, type Tone } from '../draw/flat'
 import { age, MAX_AGE, request, type CacheResult, type CacheState } from '../lib/cache'
 
@@ -25,8 +26,8 @@ export function CacheLab() {
         <button className="btn" onClick={() => add({ ...cache, version: cache.version + 1 }, '서버가 그림을 새로 바꿨어요.')}>서버의 그림 바꾸기</button>
         <button className="btn" onClick={() => setS(start)}>처음부터</button>
       </div>
-      <div className="scroll">
-        <svg viewBox="0 0 640 230" style={{ minWidth: 520 }} role="img" aria-label={`브라우저의 사본 ${cache.copy ? `v${cache.copy.version}, 남은 시간 ${left}초` : '없음'}. 서버의 그림 v${cache.version}`}>
+      <div className="figure">
+        <Figure viewBox="0 0 640 230" label={`브라우저의 사본 ${cache.copy ? `v${cache.copy.version}, 남은 시간 ${left}초` : '없음'}. 서버의 그림 v${cache.version}`}>
           <T x={110} y={24} bold size={17}>브라우저 캐시</T><T x={530} y={24} bold size={17}>서버</T>
           <Block x={20} y={46} w={180} h={84} size={18} tone={!cache.copy ? 'gray' : left ? 'green' : 'brown'} sub={cache.copy ? `ETag "v${cache.copy.version}"` : '아직 받은 적 없음'}>{cache.copy ? `그림 v${cache.copy.version}` : '비어 있음'}</Block>
           <Block x={440} y={46} w={180} h={84} size={18} tone="blue" sub={`ETag "v${cache.version}"`}>{`그림 v${cache.version}`}</Block>
@@ -35,7 +36,7 @@ export function CacheLab() {
           <rect x={20} y={156} width={180} height={14} fill="var(--slab)" /><rect x={20} y={156} width={(180 * left) / MAX_AGE} height={14} fill="var(--green)" />
           <T x={110} y={192} size={14}>{cache.copy ? (left ? `유효 기간 ${left}초 남음` : '유효 기간이 지남') : `유효 기간은 ${MAX_AGE}초`}</T>
           <T x={530} y={164} size={14} tone="gray">{`시계 ${cache.now}초`}</T>
-        </svg>
+        </Figure>
       </div>
       <ul className="log" aria-live="polite">
         {log.length === 0 && <li>그림을 두 번 이어서 열어 보세요. 두 번째에도 서버에 물어볼까요?</li>}

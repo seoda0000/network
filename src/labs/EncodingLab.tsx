@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Figure } from '../Figure'
 import { SquareWave } from '../draw/flat'
 import { encode, SCHEMES, transitions } from '../lib/encoding'
 import { BitRow, flip } from './BitRow'
@@ -14,8 +15,8 @@ export function EncodingLab() {
       <div className="controls">
         {PRESETS.map(([name, b]) => <button key={b} className="btn" onClick={() => setBits(b)}>{name}</button>)}
       </div>
-      <div className="scroll">
-        <svg viewBox="0 0 640 400" style={{ minWidth: 520 }} role="img" aria-label="다섯 가지 부호화 방식의 파형">
+      <div className="figure">
+        <Figure viewBox="0 0 640 400" label="다섯 가지 부호화 방식의 파형">
           {[...bits].map((b, i) => (
             <g key={i}>
               <path d={`M${X + (i * W) / 8} 26V395`} stroke="var(--slab)" strokeDasharray="4 4" />
@@ -34,7 +35,7 @@ export function EncodingLab() {
               </g>
             )
           })}
-        </svg>
+        </Figure>
       </div>
       <dl className="terms">{SCHEMES.map((s) => <div key={s.id}><dt>{s.name}</dt><dd>{s.rule}</dd></div>)}</dl>
     </>

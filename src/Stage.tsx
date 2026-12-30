@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Figure } from './Figure'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -36,18 +37,16 @@ export function Stage({ scene, dur, title }: { scene: (t: number) => ReactNode; 
     return () => removeEventListener('keydown', onKey)
   }, [dur])
 
+  const controls = (
+    <>
+      <button className="btn" onClick={() => setPlaying((p) => !p)}>{playing ? '일시 정지' : '재생'}</button>
+      <input type="range" min={0} max={1000} value={Math.round(t * 1000)} aria-label="그림의 시간"
+        onChange={(e) => { setPlaying(false); now.current = +e.target.value / 1000; setT(now.current) }} />
+    </>
+  )
   return (
     <div className="stage">
-      <div className="stage-scroll">
-        <svg viewBox="0 0 640 440" role="img" aria-label={`${title} 그림`}>{scene(t)}</svg>
-      </div>
-      {!!dur && (
-        <div className="transport">
-          <button className="btn" onClick={() => setPlaying((p) => !p)}>{playing ? '일시 정지' : '재생'}</button>
-          <input type="range" min={0} max={1000} value={Math.round(t * 1000)} aria-label="그림의 시간"
-            onChange={(e) => { setPlaying(false); now.current = +e.target.value / 1000; setT(now.current) }} />
-        </div>
-      )}
+      <Figure viewBox="0 0 640 440" label={`${title} 그림`} controls={dur ? controls : undefined}>{scene(t)}</Figure>
     </div>
   )
 }

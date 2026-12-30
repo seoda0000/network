@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Figure } from '../Figure'
 import { Star } from '../draw/star'
 import { HOSTS, switchFrame, type Host, type MacTable } from '../lib/switching'
 
@@ -45,13 +46,12 @@ export function SwitchLab() {
             <option value="*">모두에게 (브로드캐스트)</option>
           </select>
         </label>
-        <button className="btn primary" disabled={busy} onClick={send}>프레임 보내기</button>
         <button className="btn" disabled={busy} onClick={() => { setTable({}); setLog([]); setShot(undefined) }}>주소 테이블 지우기</button>
       </div>
-      <div className="scroll">
-        <svg viewBox="0 0 640 440" style={{ minWidth: 520 }} role="img" aria-label="스위치와 컴퓨터 네 대">
+      <div className="figure">
+        <Figure viewBox="44 0 590 440" label="스위치와 컴퓨터 네 대" controls={<button className="btn primary" disabled={busy} onClick={send}>프레임 보내기</button>}>
           <Star table={table} t={t} shot={shot} />
-        </svg>
+        </Figure>
       </div>
       <ul className="log" aria-live="polite">
         {log.length === 0 && <li>먼저 A에서 D로 보내고, 그다음 D에서 A로 답장해 보세요. 두 번째에는 무엇이 달라질까요?</li>}
