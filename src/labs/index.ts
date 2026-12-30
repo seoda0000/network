@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { AckLab } from './AckLab'
+import { CacheLab } from './CacheLab'
 import { CrcLab } from './CrcLab'
 import { DelayLab } from './DelayLab'
 import { EncodingLab } from './EncodingLab'
@@ -8,6 +9,7 @@ import { RouteLab } from './RouteLab'
 import { StuffingLab } from './StuffingLab'
 import { SubnetLab } from './SubnetLab'
 import { SwitchLab } from './SwitchLab'
+import { UrlLab } from './UrlLab'
 import { WindowLab } from './WindowLab'
 
 export const labs: { id: string; name: string; about: string; component: ComponentType }[] = [
@@ -21,4 +23,6 @@ export const labs: { id: string; name: string; about: string; component: Compone
   { id: 'route', name: '라우팅 테이블', about: '수신지 주소를 바꾸면 라우터가 어느 경로를 고르는지 확인하세요.', component: RouteLab },
   { id: 'ack', name: '중복 ACK', about: '세그먼트를 일부러 잃어버리면 수신 호스트가 어떤 ACK를 보내는지 보세요.', component: AckLab },
   { id: 'window', name: '수신 윈도우', about: '버퍼가 차고 비는 동안 수신 호스트가 알려 주는 윈도우 값이 어떻게 바뀌는지 보세요.', component: WindowLab },
+  { id: 'url', name: 'URL', about: '웹 주소를 바꿔 보면서 어느 부분이 무엇을 뜻하는지 나눠 보세요.', component: UrlLab },
+  { id: 'cache', name: 'HTTP 캐시', about: '시간을 보내고 서버의 그림을 바꾸면서 브라우저가 언제 사본을 쓰고 언제 다시 묻는지 보세요.', component: CacheLab },
 ]
