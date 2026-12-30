@@ -110,15 +110,19 @@ export function Ladder({ t, msgs, notes = [], timers = [], left = '보내는 쪽
         const u = Math.min(1, (t - m.a) / (m.b - m.a))
         const stop = m.lost ? Math.min(u, 0.6) : u
         const ex = x0 + (x1 - x0) * stop, ey = Y(m.a + (m.b - m.a) * stop)
-        const tx = x0 + (x1 - x0) * 0.24, ty = Y(m.a + (m.b - m.a) * 0.24) - 13
         return (
           <g key={i}>
             <Line x1={x0} y1={Y(m.a)} x2={ex} y2={ey} tone={m.tone ?? (m.from === 'L' ? 'blue' : 'green')} arrow width={2.5} />
-            {u > 0.3 && <T x={tx} y={ty} size={14} bold>{m.text}</T>}
             {m.lost && u >= 0.6 && <Cross x={ex} y={ey} />}
           </g>
         )
       })}
+      {/* 선이 엇갈려도 읽히도록 글자는 모든 선 위에, 바탕색 테두리를 둘러 그린다 */}
+      <g stroke="var(--panel)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
+        {msgs.map((m, i) => t > m.a + (m.b - m.a) * 0.3 && (
+          <T key={i} x={m.from === 'L' ? L + (R - L) * 0.24 : R - (R - L) * 0.24} y={Y(m.a + (m.b - m.a) * 0.24) - 13} size={14} bold>{m.text}</T>
+        ))}
+      </g>
       {notes.map((n, i) => t > n.at && (
         <T key={i} x={n.side === 'L' ? L - 14 : R + 14} y={Y(n.at)} anchor={n.side === 'L' ? 'end' : 'start'} size={14} tone={n.tone}>{n.text}</T>
       ))}
