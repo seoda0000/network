@@ -11,6 +11,7 @@ import { assign } from './assign'
 import { routing } from './routing'
 import { transport } from './transport'
 import { tcpudp } from './tcpudp'
+import { tcperror } from './tcperror'
 import { signal } from './signal'
 import { encoding } from './encoding'
 import { modulation } from './modulation'
@@ -29,6 +30,6 @@ export const lessons: Lesson[] = [
   network, layers,
   ethernet, nic, hub, switching,
   ip, address, assign, routing,
-  transport, tcpudp,
+  transport, tcpudp, tcperror,
   signal, encoding, modulation, speed, media, sharing, datalink, framing, errors, arq, access,
 ]

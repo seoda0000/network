@@ -3,7 +3,7 @@ import type { Lesson } from './types'
 
 export const arq: Lesson = {
   id: 'arq', part: '심화', title: '흐름 제어와 재전송',
-  summary: '프레임이 사라지거나 너무 빨리 오면 어떻게 할까요? 확인 응답으로 풀어요. 교재에서는 4장 TCP에서 다시 만나요.',
+  summary: '프레임이 사라지거나 너무 빨리 오면 어떻게 할까요? 확인 응답으로 풀어요. TCP가 이 방법을 어떻게 쓰는지는 4장에 있어요.',
   steps: [
     {
       nav: '정지 대기', title: '하나 보내고 답을 기다려요',
@@ -26,13 +26,13 @@ export const arq: Lesson = {
       dur: 9, scene: (t) => <Ladder t={t} timers={[{ a: 0.03, b: 0.48, text: '타이머' }]} msgs={[{ from: 'L', a: 0.03, b: 0.18, text: '프레임 0' }, { from: 'R', a: 0.21, b: 0.36, text: 'ACK', lost: true }, { from: 'L', a: 0.5, b: 0.66, text: '프레임 0 다시' }, { from: 'R', a: 0.71, b: 0.87, text: 'ACK' }]} notes={[{ side: 'R', at: 0.19, text: '0번 받음', tone: 'green' }, { side: 'L', at: 0.51, text: '시간 초과', tone: 'red' }, { side: 'R', at: 0.68, text: '또 0번? 버림', tone: 'red' }]} />,
     },
     {
-      nav: '슬라이딩 윈도', title: '기다리는 동안 더 보내요',
-      body: <><p>정지 대기는 링크가 길수록 노는 시간이 많아요. 그래서 ACK를 기다리지 않고 <b>여러 개를 이어서</b> 보내요.</p><p>답 없이 보낼 수 있는 개수가 <b>윈도 크기</b>예요. ACK가 오면 창이 한 칸씩 옆으로 미끄러져 다음 프레임을 보낼 수 있어요.</p></>,
-      terms: [['슬라이딩 윈도', 'ACK 없이 보낼 수 있는 프레임의 범위를 창처럼 옮기는 방식'], ['파이프라이닝', '앞의 응답을 기다리지 않고 이어서 보내는 일']],
+      nav: '슬라이딩 윈도우', title: '기다리는 동안 더 보내요',
+      body: <><p>정지 대기는 링크가 길수록 노는 시간이 많아요. 그래서 ACK를 기다리지 않고 <b>여러 개를 이어서</b> 보내요.</p><p>답 없이 보낼 수 있는 개수가 <b>윈도우 크기</b>예요. ACK가 오면 창이 한 칸씩 옆으로 미끄러져 다음 프레임을 보낼 수 있어요.</p></>,
+      terms: [['슬라이딩 윈도우', 'ACK 없이 보낼 수 있는 프레임의 범위를 창처럼 옮기는 방식'], ['파이프라이닝', '앞의 응답을 기다리지 않고 이어서 보내는 일']],
       dur: 9,
       scene: (t) => {
         const acked = Math.max(0, Math.min(5, Math.floor((t - 0.3) * 8))), sent = Math.min(9, acked + Math.min(4, Math.floor(t * 16)))
-        return <g><T x={320} y={60} size={17} bold>윈도 크기 4</T>{Array.from({ length: 9 }, (_, i) => <Block key={i} x={52 + i * 60} y={160} w={52} h={62} size={20} tone={i < acked ? 'green' : i < sent ? 'blue' : 'gray'}>{i}</Block>)}
+        return <g><T x={320} y={60} size={17} bold>윈도우 크기 4</T>{Array.from({ length: 9 }, (_, i) => <Block key={i} x={52 + i * 60} y={160} w={52} h={62} size={20} tone={i < acked ? 'green' : i < sent ? 'blue' : 'gray'}>{i}</Block>)}
           <rect x={46 + acked * 60} y={148} width={244} height={86} fill="none" stroke="var(--orange)" strokeWidth={5} rx={5} /><T x={168 + acked * 60} y={256} bold tone="orange">지금 보낼 수 있는 범위</T>
           {([['ACK 받음', 'green'], ['보내고 기다리는 중', 'blue'], ['아직 안 보냄', 'gray']] as const).map(([n, c], i) => <g key={n}><Block x={64 + i * 190} y={326} w={24} h={24} tone={c} /><T x={96 + i * 190} y={338} anchor="start">{n}</T></g>)}</g>
       },
@@ -54,7 +54,7 @@ export const arq: Lesson = {
     {
       nav: '견줘 보기', title: '세 방식을 견줘 보면',
       body: <><p>오류가 드물면 Go-Back-N도 충분히 빨라요. 오류가 잦거나 다시 보내는 값이 비싸면 선택적 반복이 나아요.</p><p>요즘 이더넷은 오류가 드물어서 재전송을 아예 하지 않아요. 대신 오류가 잦은 와이파이는 프레임마다 ACK를 주고받아요.</p></>,
-      scene: () => <g>{(['', '보내는 쪽 윈도', '받는 쪽 윈도', '다시 보내는 양'] as const).map((h, i) => <T key={h} x={i ? 245 + (i - 1) * 150 : 90} y={50} bold>{h}</T>)}
+      scene: () => <g>{(['', '보내는 쪽 윈도우', '받는 쪽 윈도우', '다시 보내는 양'] as const).map((h, i) => <T key={h} x={i ? 245 + (i - 1) * 150 : 90} y={50} bold>{h}</T>)}
         {([['정지 대기', '1', '1', '그 프레임 하나'], ['Go-Back-N', '여러 개', '1', '그 뒤로 모두'], ['선택적 반복', '여러 개', '여러 개', '그 프레임 하나']] as const).map((r, k) => <g key={r[0]}><Line x1={20} y1={80 + k * 100} x2={620} y2={80 + k * 100} /><Block x={24} y={104 + k * 100} w={136} h={52} tone={(['blue', 'orange', 'green'] as const)[k]} size={16}>{r[0]}</Block>{r.slice(1).map((c, i) => <T key={i} x={245 + i * 150} y={130 + k * 100} size={16}>{c}</T>)}</g>)}</g>,
     },
   ],
