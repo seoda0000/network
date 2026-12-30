@@ -16,8 +16,13 @@ npm run dev
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm run dev` | 개발 서버 실행 |
+| `npm run dev:phone` | 같은 와이파이의 휴대폰에서도 열리는 개발 서버 실행. 터미널의 Network 주소를 휴대폰에서 열어요 |
 | `npm test` | 부호화, CRC, 서브넷, TCP, URL 같은 계산 검사 |
 | `npm run build` | 타입 검사와 배포용 파일 만들기 |
+
+## 배포
+
+`master`에 푸시하면 GitHub Actions가 검사하고 빌드해서 GitHub Pages에 올려요. 주소는 https://seoda0000.github.io/network/ 예요. 저장소 설정의 Pages에서 Source를 GitHub Actions로 한 번 골라 두어야 해요.
 
 ## 배우는 내용
 
@@ -40,5 +45,7 @@ npm run dev
 
 1. `src/lessons/`에 파일을 만들고 `Lesson` 모양에 맞춰 내용을 적어요. 그림은 `scene: (t) => ...`이고, `t`는 0에서 1까지 흐르는 시간이에요.
 2. `src/lessons/index.ts`의 목록에 추가해요. 목차, 첫 화면, 용어집, 용어 카드에는 자동으로 나타나요.
+
+실험에 그림을 넣을 때는 `src/Figure.tsx`로 감싸면 휴대폰에서 화면 폭에 맞고 ‘크게 보기’도 생겨요.
 
 그림 도구는 `src/draw/`에 있어요. `iso.tsx`는 입체 장비, `flat.tsx`는 파형과 도표를 그려요.
