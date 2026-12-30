@@ -164,6 +164,40 @@ pre { margin: 0; font: 500 16px/1.5 'IBM Plex Mono', monospace; }
 .glossary dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 20px; padding: 11px 0; border-top: 1.5px solid var(--slab); }
 .glossary dt { font-weight: 700; }
 
+/* 용어 카드 */
+.cards { max-width: 720px; margin: 0 auto; padding: 32px 28px 80px; }
+.cards nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px; }
+.cards nav a { padding: 6px 14px; border-radius: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.cards nav a:hover { background: var(--slab); }
+.cards nav a[aria-current] { background: var(--action); color: var(--on-action); }
+.card-count { margin: 14px 0 8px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.card-count b { color: var(--ink); }
+.card { perspective: 1400px; cursor: pointer; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform 0.4s ease; }
+.flipped .card-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; position: relative; min-width: 0; min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 48px 28px 60px; text-align: center; background: var(--panel); border-radius: 14px; backface-visibility: hidden; }
+.face strong { font-size: 42px; line-height: 1.25; letter-spacing: -0.02em; }
+.face button { position: absolute; bottom: 14px; background: none; border: 0; padding: 6px 12px; border-radius: 6px; color: var(--mut); font-size: 15px; font-weight: 600; cursor: pointer; }
+.missed { position: absolute; top: 18px; color: var(--red-text); font-size: 15px; font-weight: 600; }
+.back { transform: rotateY(180deg); }
+.back b { color: var(--mut); }
+.back ul { display: grid; gap: 18px; }
+.back p { font-size: 22px; line-height: 1.5; font-weight: 600; margin-bottom: 4px; text-wrap: balance; }
+.answers, .card-move { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.answers .btn { padding: 12px; }
+.answers .no[aria-pressed='true'] { color: var(--ink); background: color-mix(in oklab, var(--red) 24%, var(--panel)); border-color: var(--red); }
+.answers .yes[aria-pressed='true'] { color: var(--ink); background: color-mix(in oklab, var(--green) 28%, var(--panel)); border-color: var(--green); }
+.cards .keys { margin-top: 14px; }
+.card-end { margin-top: 18px; padding: 44px 28px; background: var(--panel); border-radius: 14px; }
+.card-end p { margin: 6px 0 20px; }
+.card-end div { display: flex; flex-wrap: wrap; gap: 10px; }
+.weak-list { margin-top: 30px; }
+.weak-list button { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 10px 12px; text-align: left; background: none; border: 0; border-top: 1.5px solid var(--slab); cursor: pointer; font-weight: 600; }
+.weak-list button:hover, .weak-list button[aria-current] { background: var(--panel); }
+.weak-list span:last-child { color: var(--mut); font-weight: 400; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .card-inner { transition: none; } }
+@media (hover: none) { .cards .keys { display: none; } }
+
 @media (max-width: 900px) {
   .hero, .part, .work { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 28px; margin-bottom: 44px; }
@@ -175,8 +209,9 @@ pre { margin: 0; font: 500 16px/1.5 'IBM Plex Mono', monospace; }
 @media (max-width: 620px) {
   h1 { font-size: 26px; }
   .top { padding: 10px 16px; gap: 10px 14px; flex-wrap: wrap; }
-  .brand { width: 100%; }
-  .home, .lesson, .labs, .glossary { padding-left: 16px; padding-right: 16px; }
+  .brand { flex: 1 0 calc(100% - 130px); }
+  .top .btn:not(.theme), .top nav { order: 1; }
+  .home, .lesson, .labs, .glossary, .cards { padding-left: 16px; padding-right: 16px; }
   .lesson { padding-bottom: 150px; }
   .part ul { grid-template-columns: 1fr; }
   .stage-scroll { overflow-x: auto; }
@@ -185,5 +220,7 @@ pre { margin: 0; font: 500 16px/1.5 'IBM Plex Mono', monospace; }
   .patch ol { flex: none; }
   .move .btn { flex: 1; }
   .lab { padding: 16px; }
+  .face strong { font-size: 32px; }
+  .back p { font-size: 19px; }
   .glossary dl > div { grid-template-columns: 1fr; gap: 2px; }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { lessons, parts } from './lessons'
 import { useRoute, useVisited } from './lib/store'
+import { Cards } from './pages/Cards'
 import { Glossary } from './pages/Glossary'
 import { Home, Leds } from './pages/Home'
 import { LabPage } from './pages/LabPage'
@@ -17,7 +18,7 @@ export function App() {
 
   useEffect(() => {
     toc.current?.close()
-    const name = lesson?.title ?? { lab: '실험실', terms: '용어집' }[page]
+    const name = lesson?.title ?? { lab: '실험실', terms: '용어집', cards: '용어 카드' }[page]
     document.title = name ? `${name} | ${SITE}` : SITE
   }, [page, slot])
 
@@ -36,6 +37,7 @@ export function App() {
         <nav aria-label="주요 메뉴">
           <a href="#/lab" aria-current={page === 'lab' ? 'page' : undefined}>실험실</a>
           <a href="#/terms" aria-current={page === 'terms' ? 'page' : undefined}>용어집</a>
+          <a href="#/cards" aria-current={page === 'cards' ? 'page' : undefined}>용어 카드</a>
         </nav>
         <button className="btn theme" onClick={flip}>{theme === 'dark' ? '밝은 화면' : '어두운 화면'}</button>
       </header>
@@ -57,6 +59,7 @@ export function App() {
       {lesson ? <LessonPage lesson={lesson} slot={slot} />
         : page === 'lab' ? <LabPage id={slot} />
         : page === 'terms' ? <Glossary />
+        : page === 'cards' ? <Cards kind={slot === 'weak' ? 'weak' : 'all'} />
         : <Home />}
     </>
   )
